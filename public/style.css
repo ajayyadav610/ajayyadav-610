@@ -36,8 +36,6 @@ html:not(.js) #nav{position:static;visibility:visible;opacity:1}html:not(.js) :i
 .bg{width:100%;height:100%;object-fit:cover}
 .hero .bg{position:absolute;inset:0;z-index:-3;object-position:60% 100%}.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(10,32,33,.62),rgba(10,32,33,.28) 45%,transparent 62%)}
 .petals{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}
-.man{position:absolute;z-index:-1;bottom:2.5svh;right:clamp(8vw,17vw,24rem);height:min(82svh,62rem);aspect-ratio:453/1500}.man img{height:100%;width:auto;max-width:none}
-.man:before{content:"";position:absolute;z-index:-1;left:-22%;right:-14%;bottom:-1.2%;height:5.5%;background:radial-gradient(closest-side,rgba(45,18,5,.72),rgba(45,18,5,.35) 55%,transparent)}
 .hero .title{position:absolute;left:var(--g);top:50%;transform:translateY(-50%);width:min(50vw,46rem)}.hero h1{font-size:clamp(4rem,10.5vw,10rem);line-height:.98;text-shadow:0 .1rem 2rem rgba(10,32,33,.45)}.hero .title p{font-size:clamp(1.2rem,1.8vw,1.55rem);line-height:1.5;margin-top:1.6rem;max-width:27em;text-shadow:0 0 1rem rgba(10,32,33,.8)}
 .world{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
 .world .pic{position:absolute;inset:0;z-index:-1}.world .pic:after{content:"";position:absolute;inset:0;background:linear-gradient(var(--dir),transparent 34%,rgba(10,32,33,.66) 66%,rgba(10,32,33,.82))}.right{--dir:90deg}.left{--dir:270deg}
@@ -69,7 +67,6 @@ dl{margin-top:2.2rem}dl div{padding:1rem 0;border-top:1px solid var(--line)}dt{f
 .hero{height:auto;min-height:100svh;display:grid;grid-template-rows:auto minmax(24rem,1fr);justify-items:center;padding-top:calc(var(--h) + .6rem)}
 .hero .bg{object-position:66% 100%}.hero:before{background:linear-gradient(rgba(10,32,33,.84),rgba(10,32,33,.6) 20%,transparent 40%)}
 .hero .title{position:static;transform:none;width:auto;padding-inline:var(--g);text-align:center}.hero h1{font-size:clamp(3.1rem,14.5vw,6.5rem)}.hero .title p{margin:.8rem auto 1.4rem;font-size:1.15rem}
-.man{position:relative;bottom:auto;right:auto;height:min(60svh,38rem);align-self:end;margin-bottom:1.2rem}
 .world,.world.solo{display:block;min-height:0}.world .pic{position:static;height:min(62svh,34rem);overflow:hidden;position:relative}.world .pic:after{background:linear-gradient(transparent 72%,var(--teal))}.world.right .bg{object-position:12% 50%}.world.left .bg{object-position:88% 60%}
 .say,.right .say,.left .say{width:auto;margin:0 var(--g);padding-block:.5rem 4.5rem}.leaf{font-size:clamp(1.35rem,6.2vw,2.2rem);padding:.7rem 2.5rem}.leaf:before{left:.8rem}.leaf:after{right:.8rem}
 .count{display:none}.shots,.quotes,.bio,.three,.help,.grid,.tl .has{grid-template-columns:minmax(0,1fr)}.shots .s0{grid-row:auto}.tl .has:nth-child(even) .tx{order:0}.gal{columns:2}.mantras ul{grid-template-columns:minmax(0,1fr)}.mantras li{row-gap:.7rem}.door{background-size:auto 100%}.door.l{background-position:100% 0;background-size:auto 100%}.door.l,.door.r{background-image:none}.door:before{content:"";position:absolute;inset:0;background:url(img/p-doors-2400.webp) no-repeat;background-size:auto 100%}.door.l:before{background-position:calc(50vw - 88.6svh) 0}.door.r:before{background-position:-88.6svh 0}
