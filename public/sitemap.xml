@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://theajayyadav.com/</loc></url>
-<url><loc>https://theajayyadav.com/interventions</loc></url>
-<url><loc>https://theajayyadav.com/life</loc></url>
-<url><loc>https://theajayyadav.com/writing</loc></url>
-<url><loc>https://theajayyadav.com/contact</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>https://theajayyadav.com/</loc><lastmod>2026-12-26</lastmod><image:image><image:loc>https://theajayyadav.com/img/ajay-yadav.webp</image:loc></image:image><image:image><image:loc>https://theajayyadav.com/img/punjabi-banner.webp</image:loc></image:image><image:image><image:loc>https://theajayyadav.com/img/kadipur-paper.webp</image:loc></image:image><image:image><image:loc>https://theajayyadav.com/img/tamatar-point.webp</image:loc></image:image></url>
+<url><loc>https://theajayyadav.com/interventions</loc><lastmod>2026-12-26</lastmod><image:image><image:loc>https://theajayyadav.com/img/sewing-stand.webp</image:loc></image:image><image:image><image:loc>https://theajayyadav.com/img/sewing-gesture.webp</image:loc></image:image><image:image><image:loc>https://theajayyadav.com/img/budhvihar.webp</image:loc></image:image><image:image><image:loc>https://theajayyadav.com/img/rohini.webp</image:loc></image:image><image:image><image:loc>https://theajayyadav.com/img/kadipur-side.webp</image:loc></image:image><image:image><image:loc>https://theajayyadav.com/img/group.webp</image:loc></image:image><image:image><image:loc>https://theajayyadav.com/img/balsanskar.webp</image:loc></image:image></url>
+<url><loc>https://theajayyadav.com/life</loc><lastmod>2026-12-26</lastmod><image:image><image:loc>https://theajayyadav.com/img/budhvihar.webp</image:loc></image:image></url>
+<url><loc>https://theajayyadav.com/writing</loc><lastmod>2026-12-26</lastmod><image:image><image:loc>https://theajayyadav.com/img/kadipur-paper.webp</image:loc></image:image></url>
+<url><loc>https://theajayyadav.com/contact</loc><lastmod>2026-12-26</lastmod><image:image><image:loc>https://theajayyadav.com/img/kadipur-side.webp</image:loc></image:image></url>
 </urlset>
