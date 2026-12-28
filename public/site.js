@@ -1,5 +1,7 @@
 (function () {
   var d = document, r = d.documentElement, all = function (s) { return [].slice.call(d.querySelectorAll(s)); };
+
+  // language
   function lang(l) {
     r.lang = l;
     all('[data-l]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.l === l)); });
@@ -10,6 +12,8 @@
   all('[data-l]').forEach(function (b) {
     b.addEventListener('click', function () { lang(b.dataset.l); try { localStorage.setItem('lang', b.dataset.l); } catch (e) {} });
   });
+
+  // videos: nothing loads until the visitor asks
   all('.poster').forEach(function (b) {
     b.addEventListener('click', function () {
       all('video').forEach(function (v) { v.pause(); });
@@ -22,4 +26,38 @@
         .then(function (a) { go(URL.createObjectURL(a)); }).catch(function () { go(b.dataset.video); });
     });
   });
+
+  // arrivals: things come in once, as they reach the screen (what is already on screen stays as it is)
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
+    var vh = window.innerHeight;
+    var list = all('[data-r], .path li, .list li, .posts > div, .nine, .band > h2, .band .case, .wallpics figure, .band .vids article, .life section, .said blockquote, .think p, .legal section, .man div, .split > div, .split > figure, .places, .read aside')
+      .filter(function (el) { return el.getBoundingClientRect().top > vh * 0.92; });
+    r.classList.add('js');
+    list.forEach(function (el) {
+      var i = [].indexOf.call(el.parentNode.children, el);
+      el.classList.add('rv');
+      if (!el.classList.contains('nine')) el.style.setProperty('transition-delay', Math.min(i, 7) * 80 + 'ms');
+      io.observe(el);
+    });
+  }
+
+  // the mantra's own typeface is fetched only after the page has finished loading
+  addEventListener('load', function () { setTimeout(function () { r.classList.add('rest'); }, 1200); });
+
+  // the top bar steps aside on the way down and returns on the way up
+  var bar = d.getElementById('bar'), last = 0, busy = false;
+  if (bar) addEventListener('scroll', function () {
+    if (busy) return; busy = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      bar.classList.toggle('up', y > last && y > 500);
+      last = y; busy = false;
+    });
+  }, { passive: true });
 })();
