@@ -1,0 +1,59 @@
+(function () {
+  var d = document, r = d.documentElement, all = function (s) { return [].slice.call(d.querySelectorAll(s)); };
+
+  // language: same as the live site
+  function lang(l) {
+    r.lang = l;
+    all('[data-l]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.l === l)); });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  lang(saved === 'hi' ? 'hi' : 'en');
+  all('[data-l]').forEach(function (b) {
+    b.addEventListener('click', function () { lang(b.dataset.l); try { localStorage.setItem('lang', b.dataset.l); } catch (e) {} });
+  });
+
+  // videos: nothing loads until the visitor asks; same as the live site
+  all('.poster').forEach(function (b) {
+    b.addEventListener('click', function () {
+      all('video').forEach(function (v) { v.pause(); });
+      var v = d.createElement('video');
+      v.controls = true; v.playsInline = true; v.className = 'player'; v.poster = b.querySelector('img').currentSrc;
+      v.setAttribute('aria-label', b.getAttribute('aria-label').replace('Play video: ', ''));
+      b.replaceWith(v); v.focus();
+      var go = function (u) { v.src = u; var q = v.play(); if (q) q.catch(function () {}); };
+      fetch(b.dataset.video).then(function (a) { if (!a.ok) throw 0; return a.blob(); })
+        .then(function (a) { go(URL.createObjectURL(a)); }).catch(function () { go(b.dataset.video); });
+    });
+  });
+
+  // arrivals: things come in once, as they reach the screen
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) {
+    r.classList.add('js');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
+    all('[data-r], .path li, .list li, .posts > div, .nine').forEach(function (el) {
+      var i = [].indexOf.call(el.parentNode.children, el);
+      if (!el.classList.contains('nine')) el.style.setProperty('transition-delay', Math.min(i, 7) * 80 + 'ms');
+      io.observe(el);
+    });
+  }
+
+  // the mantra's own typeface is fetched only after the page has finished loading
+  addEventListener('load', function () { setTimeout(function () { r.classList.add('rest'); }, 1200); });
+
+  // the top bar steps aside on the way down and returns on the way up
+  var bar = d.getElementById('bar'), last = 0, busy = false;
+  addEventListener('scroll', function () {
+    if (busy) return; busy = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      bar.classList.toggle('up', y > last && y > 500);
+      last = y; busy = false;
+    });
+  }, { passive: true });
+})();
