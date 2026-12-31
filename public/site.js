@@ -1,14 +1,17 @@
 (function () {
   var d = document, r = d.documentElement, all = function (s) { return [].slice.call(d.querySelectorAll(s)); };
 
-  // language
+  // language: /hi/... is the Hindi address of every page, so the address bar can always be copied and sent as it is
+  function at(p, l) { p = p.replace(/^\/hi(?=\/|$)/, '') || '/'; return l === 'hi' ? '/hi' + p : p; }
   function lang(l) {
     r.lang = l;
     all('[data-l]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.l === l)); });
+    all('a[href^="/"]').forEach(function (a) { a.setAttribute('href', at(a.getAttribute('href'), l)); });
+    if (d.querySelector('link[rel=canonical]')) try { history.replaceState(history.state, '', at(location.pathname, l) + location.search + location.hash); } catch (e) {}
   }
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
-  lang(saved === 'hi' ? 'hi' : 'en');
+  lang(/^\/hi(\/|$)/.test(location.pathname) || saved === 'hi' ? 'hi' : 'en');
   all('[data-l]').forEach(function (b) {
     b.addEventListener('click', function () { lang(b.dataset.l); try { localStorage.setItem('lang', b.dataset.l); } catch (e) {} });
   });
@@ -34,7 +37,7 @@
       es.forEach(function (e) {
         if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
+    }, { rootMargin: '0px', threshold: 0 });
     var vh = window.innerHeight;
     var list = all('[data-r], .path li, .list li, .posts > div, .nine, .band > h2, .band .case, .wallpics figure, .band .vids article, .life section, .said blockquote, .think p, .legal section, .man div, .split > div, .split > figure, .places, .read aside')
       .filter(function (el) { return el.getBoundingClientRect().top > vh * 0.92; });
@@ -42,7 +45,7 @@
     list.forEach(function (el) {
       var i = [].indexOf.call(el.parentNode.children, el);
       el.classList.add('rv');
-      if (!el.classList.contains('nine')) el.style.setProperty('transition-delay', Math.min(i, 7) * 80 + 'ms');
+      if (!el.classList.contains('nine')) el.style.setProperty('transition-delay', Math.min(i, 3) * 40 + 'ms');
       io.observe(el);
     });
   }
